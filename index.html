@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Evently — discover, manage and book memorable events." />
+  <title>Evently | Event Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Evently home"><span class="brand-mark">E</span> evently<span class="brand-dot">.</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home" class="active">Home</a>
+      <a href="#events">Explore Events</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">☾</button>
+      <button class="btn btn-outline create-open">＋ Create event</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> MAKE EVERY MOMENT COUNT</div>
+        <h1>Find your next<br><span>unforgettable</span> event.</h1>
+        <p>Discover experiences, connect with people, and create memories that stay with you. Your next great story starts here.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#events">Explore events <span>↗</span></a>
+          <button class="btn btn-ghost create-open">Host an event <span>＋</span></button>
+        </div>
+        <div class="hero-proof"><div class="avatar-stack"><i>J</i><i>M</i><i>A</i><i>+</i></div><span><strong>2,500+</strong> people found their vibe</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-image"></div>
+        <div class="floating-card card-date"><span class="mini-icon">✦</span><div><strong>Good times ahead</strong><small>Find your people</small></div></div>
+        <div class="floating-card card-count"><strong>120+</strong><small>Events this month</small></div>
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Evently statistics">
+      <div><strong>12K<span>+</span></strong><small>Community members</small></div>
+      <div><strong>850<span>+</span></strong><small>Events hosted</small></div>
+      <div><strong>40<span>+</span></strong><small>Partner venues</small></div>
+      <div><strong>4.9<span>/5</span></strong><small>Average experience</small></div>
+    </section>
+
+    <section class="events-section section-wrap" id="events">
+      <div class="section-heading">
+        <div><div class="eyebrow">WHAT'S HAPPENING</div><h2>Explore events<span class="brand-dot">.</span></h2><p>Handpicked experiences for every kind of curious mind.</p></div>
+        <button class="btn btn-outline create-open">＋ Create an event</button>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search events, places..." /></label>
+        <div class="filter-group" id="filterGroup">
+          <button class="filter-chip selected" data-category="All">All events</button>
+          <button class="filter-chip" data-category="Music">Music</button>
+          <button class="filter-chip" data-category="Technology">Technology</button>
+          <button class="filter-chip" data-category="Art">Art & culture</button>
+          <button class="filter-chip" data-category="Food">Food</button>
+        </div>
+        <select id="sortSelect" class="sort-select" aria-label="Sort events"><option value="featured">Featured</option><option value="date">Date: soonest</option><option value="price-low">Price: low to high</option></select>
+      </div>
+      <div class="results-line"><span id="resultsCount">Showing events</span><button id="savedOnly" class="saved-toggle">♡ Saved events <span id="savedCount">0</span></button></div>
+      <div class="event-grid" id="eventGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div>✧</div><h3>No events found</h3><p>Try another search or category.</p><button class="btn btn-outline" id="resetFilters">Clear filters</button></div>
+    </section>
+
+    <section class="host-banner section-wrap" id="about">
+      <div class="host-symbol">✳</div><div><div class="eyebrow">YOUR IDEA. YOUR CROWD.</div><h2>Have something worth sharing?</h2><p>Bring people together. Create an event and let the good times begin.</p></div><button class="btn btn-light create-open">Start hosting <span>↗</span></button>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#home"><span class="brand-mark">E</span> evently<span class="brand-dot">.</span></a><span>Made for moments that matter.</span><span>© 2026 Evently</span></footer>
+
+  <div class="modal-backdrop hidden" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal event-modal"><button class="modal-close" data-close aria-label="Close">×</button><div id="modalVisual" class="modal-visual"></div><div class="modal-content"><span class="category-label" id="modalCategory"></span><h2 id="modalTitle"></h2><p id="modalDescription"></p><div class="modal-meta" id="modalMeta"></div><div class="modal-bottom"><strong id="modalPrice"></strong><button class="btn btn-primary" id="bookButton">Get tickets ↗</button></div></div></div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="createModal" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+    <div class="modal form-modal"><button class="modal-close" data-close aria-label="Close">×</button><div class="eyebrow">BRING YOUR IDEA TO LIFE</div><h2 id="createTitle">Create an event<span class="brand-dot">.</span></h2><p class="form-intro">Add the details and get your event on the community calendar.</p>
+      <form id="createForm">
+        <label>Event name<input name="name" required maxlength="60" placeholder="e.g. Creative minds meetup" /></label>
+        <div class="form-row"><label>Category<select name="category" required><option value="Music">Music</option><option value="Technology">Technology</option><option value="Art">Art & culture</option><option value="Food">Food</option><option value="Community">Community</option></select></label><label>Ticket price (₹)<input name="price" type="number" min="0" max="100000" value="0" required /></label></div>
+        <div class="form-row"><label>Date<input name="date" type="date" required /></label><label>Time<input name="time" type="time" required /></label></div>
+        <label>Venue<input name="venue" required maxlength="80" placeholder="Venue and city" /></label>
+        <label>Description<textarea name="description" rows="3" required maxlength="240" placeholder="Tell people what makes this event special..."></textarea></label>
+        <button class="btn btn-primary full-btn" type="submit">Publish event ↗</button>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
